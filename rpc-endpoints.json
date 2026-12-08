@@ -7,6 +7,7 @@
   ],
   "mirrors": [
     "https://aegisai-sol.github.io/quantaveil-site/",
-    "https://quantaveil-testnet.surge.sh/"
+    "https://quantaveil-testnet.surge.sh/",
+    "https://quantaveil-qv-site.static.hf.space/"
   ]
 }

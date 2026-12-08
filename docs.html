@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs: QuantaVeil</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<main class="wrap">
+<div class="hero"><h1>Docs</h1><p>Mainnet launch facts, what is on and off at genesis, and how to run a node. Prototype software, not audited.</p></div>
+<section><h2>Mainnet launch</h2><div class="tbl"><table>
+<tr><td>Genesis / start time</td><td><b>2026-12-09 07:00:00 UTC</b> (unix 1796799600). No block may be earlier; nodes mine and accept blocks automatically from that second.</td></tr>
+<tr><td>Genesis hash</td><td class="k">055736b109d67e83afdb276ef485e897e5d30e64b7723aac3d564e59b409e7d9</td></tr>
+<tr><td>Verify it yourself</td><td><code>qv-node mainnet-genesis --launch-time-ms 1796799600000</code> prints the same hash (deterministic).</td></tr>
+<tr><td>Proof of work</td><td>QV-RAM v1 (memory-hard, 2 GiB dataset / 256 MiB light cache), BLAKE3, LWMA difficulty</td></tr>
+<tr><td>Block target</td><td>10 seconds</td></tr>
+<tr><td>Supply</td><td>1,000,000,000 QVL hard cap, <b>no premine</b>, <b>dev fee 0</b>. Reward = unmined reserve / 18,211,197 per block (half-life 4 years), ramped linearly from 0 over the first 6 months (1,577,880 blocks).</td></tr>
+<tr><td>Addresses</td><td>mainnet <code>qv1…</code>, testnet <code>qvt1…</code> (different checksums, cannot be mixed)</td></tr>
+<tr><td>Ports / data</td><td>mainnet 9545, <code>~/.quantaveil/mainnet</code>; testnet-v2 8545, <code>~/.quantaveil/testnet-v2</code></td></tr>
+<tr><td>Seeds</td><td class="k">wss://qv-main-seed-production.up.railway.app/p2p/ws<br>wss://qv-main-seed-render.onrender.com/p2p/ws</td></tr>
+</table></div></section>
+<section><h2>On / off at genesis</h2><div class="tbl"><table>
+<tr><th>Feature</th><th>Mainnet at genesis</th><th>Why</th></tr>
+<tr><td>Transparent QVL transfers (ML-DSA-65 signed)</td><td><span class="pill live">ON</span></td><td>Final format, fully validated.</td></tr>
+<tr><td>Solo mining (CPU, qv-node mine / qv-miner)</td><td><span class="pill live">ON</span></td><td>Fair launch: anyone can mine from the first second.</td></tr>
+<tr><td>Shielded / private transactions</td><td><span class="pill tba">OFF</span></td><td>The zero-knowledge proof is still a placeholder. Turned on later by a QIP (miner vote) once real STARK proofs ship.</td></tr>
+<tr><td>Tokens, Forge L2, key migration</td><td><span class="pill tba">OFF</span></td><td>Paid from shielded balance; follow shielded.</td></tr>
+<tr><td>DEX / HTLC swaps, RWA</td><td><span class="pill tba">OFF</span></td><td>Preview on testnet only.</td></tr>
+<tr><td>Pool mining</td><td><span class="pill tba">OFF</span></td><td>Needs shielded payouts; the node refuses --pool on mainnet.</td></tr>
+<tr><td>GPU algorithm</td><td><span class="pill tba">OFF</span></td><td>Not measured on real hardware yet; mainnet is single-algorithm QV-RAM.</td></tr>
+<tr><td>SLH-DSA / hybrid signatures</td><td>Deployed, inactive</td><td>Activate only by 90 % miner signalling (BIP9, 2016-block windows).</td></tr>
+</table></div></section>
+<section><h2>Run a node</h2>
+<p><code>qv-node init --network mainnet</code> then <code>qv-node mine --dir ~/.quantaveil/mainnet</code>. Before 07:00 UTC the node waits ("MAINNET NOT STARTED"); at the start time it begins mining and syncing by itself. Testnet: <code>qv-node init</code> (default testnet-v2). Downloads: <a href="download.html">Download</a>.</p>
+<p class="mut">Known limits: P2P transport is classical TLS (not post-quantum yet); the wallet keystore file is not encrypted (protect it); software is unaudited.</p></section>
+</main>
+<script src="assets/site.js"></script><script>qvHeader('docs.html'); qvFooter();</script></body></html>

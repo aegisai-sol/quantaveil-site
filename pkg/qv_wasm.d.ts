@@ -21,6 +21,10 @@ export class WebWallet {
     ingest_blocks(json: string): bigint;
     ingest_genesis(json: string): void;
     /**
+     * `json` is the `/api/scan` response `{from, to, tip, blocks:[CompactBlock]}`.
+     */
+    ingest_scan(json: string): bigint;
+    /**
      * Create a brand-new wallet with a random seed (OS/browser CSPRNG).
      */
     constructor();
@@ -54,6 +58,7 @@ export interface InitOutput {
     readonly webwallet_import_state: (a: number, b: number, c: number) => [number, number];
     readonly webwallet_ingest_blocks: (a: number, b: number, c: number) => [bigint, number, number];
     readonly webwallet_ingest_genesis: (a: number, b: number, c: number) => [number, number];
+    readonly webwallet_ingest_scan: (a: number, b: number, c: number) => [bigint, number, number];
     readonly webwallet_new: () => number;
     readonly webwallet_notes: (a: number) => [number, number];
     readonly webwallet_reset_state: (a: number) => void;

@@ -48,7 +48,7 @@
 </main>
 <script type="module">
 import { nav, api, apiText, apiBase, qvl, toast, esc, short } from './assets/app.js';
-import init, { WebWallet } from './pkg/qv_wasm.js?v=0.1.1';
+import init, { WebWallet } from './pkg/qv_wasm.js?v=0.1.2';
 nav('wallet.html');
 const $ = id => document.getElementById(id);
 const show = id => ['loading', 'setup', 'unlock', 'main'].forEach(x => $(x).classList.toggle('hide', x !== id));
@@ -94,7 +94,16 @@ async function sync() {
       $('sync').textContent = 'Downloading genesis…';
       W.ingest_genesis(await apiText('/api/genesis'));
     }
-    for (;;) {
+    let compact = true;
+    for (;;) { // fast path: compact note scan (no signatures, no empty blocks)
+      const from = Number(W.synced_height()) + 1;
+      let txt; try { txt = await apiText(`/api/scan?from=${from}&limit=1000`); } catch { compact = false; break; }
+      const s = JSON.parse(txt); if (!('tip' in s)) { compact = false; break; }
+      const h = W.ingest_scan(txt);
+      $('sync').textContent = `Scanning… height ${h}`;
+      if (s.to >= s.tip) break;
+    }
+    while (!compact) { // fallback for older nodes
       const from = Number(W.synced_height()) + 1;
       const txt = await apiText(`/api/blocks?from=${from}&limit=200`);
       if (txt.length < 5) break;
@@ -154,7 +163,7 @@ $('exportVk').onclick = () => { navigator.clipboard.writeText(W.viewing_key()); 
 $('resync').onclick = async () => { W.reset_state(); await sync(); };
 $('lock').onclick = () => location.reload();
 (async () => {
-  try { await init({ module_or_path: new URL('./pkg/qv_wasm_bg.wasm?v=0.1.1', location.href) }); } catch (e) { $('loading').textContent = 'WebAssembly failed to load: ' + e; return; }
+  try { await init({ module_or_path: new URL('./pkg/qv_wasm_bg.wasm?v=0.1.2', location.href) }); } catch (e) { $('loading').textContent = 'WebAssembly failed to load: ' + e; return; }
   show(localStorage.getItem('qv_wallet') ? 'unlock' : 'setup');
   setInterval(() => { if (W) sync(); }, 4000);
 })();

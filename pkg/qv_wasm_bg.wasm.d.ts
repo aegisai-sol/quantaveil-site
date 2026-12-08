@@ -15,6 +15,7 @@ export const webwallet_from_seed: (a: number, b: number) => [number, number, num
 export const webwallet_import_state: (a: number, b: number, c: number) => [number, number];
 export const webwallet_ingest_blocks: (a: number, b: number, c: number) => [bigint, number, number];
 export const webwallet_ingest_genesis: (a: number, b: number, c: number) => [number, number];
+export const webwallet_ingest_scan: (a: number, b: number, c: number) => [bigint, number, number];
 export const webwallet_new: () => number;
 export const webwallet_notes: (a: number) => [number, number];
 export const webwallet_reset_state: (a: number) => void;

@@ -259,6 +259,20 @@ export class WebWallet {
         }
     }
     /**
+     * `json` is the `/api/scan` response `{from, to, tip, blocks:[CompactBlock]}`.
+     * @param {string} json
+     * @returns {bigint}
+     */
+    ingest_scan(json) {
+        const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.webwallet_ingest_scan(this.__wbg_ptr, ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return BigInt.asUintN(64, ret[0]);
+    }
+    /**
      * Create a brand-new wallet with a random seed (OS/browser CSPRNG).
      */
     constructor() {
